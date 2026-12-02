@@ -1,0 +1,538 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00CACE53AA93B7E1058F2A89 /* BranchStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B949DD56386042A3870D0DC0 /* BranchStyle.swift */; };
+		40FC573DAD1AB45B8AAC1F41 /* BranchWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A246265B662F80D382388A /* BranchWatchApp.swift */; };
+		47D286B933FF5FE45A7745CC /* Branch Watch Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0B3C998B6A07C7FA4EEBA78F /* Branch Watch Widget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		673D3AD40184EAA13C828374 /* Monitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 639D4C561D7F5858C80F018A /* Monitor.swift */; };
+		6E59C2452FF68540DE1A883E /* StatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9EF23188AC0B46C85FEE5C8 /* StatusTests.swift */; };
+		7006F201DD85F2AE0A7A790B /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E3427195490CB598A30469 /* Status.swift */; };
+		87316B206E47C14EE45560E0 /* StatusPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF7A65F59B97099A6090152 /* StatusPanel.swift */; };
+		BEEFE087032ED51E02014DA2 /* BranchWatchWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 076FD11EE2A6058B2304EE20 /* BranchWatchWidget.swift */; };
+		CAEB8AD118227830D3ABE558 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E3427195490CB598A30469 /* Status.swift */; };
+		D3F36606CF8F3E05FC444CBB /* BranchStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B949DD56386042A3870D0DC0 /* BranchStyle.swift */; };
+		D54DC81C1F802E57FD998547 /* BranchStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B949DD56386042A3870D0DC0 /* BranchStyle.swift */; };
+		DCDDC7D188F9385B65CD035C /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22DC555DD935C8DBB069C6D5 /* PreferencesView.swift */; };
+		FF4E825153C2C1EAE31C4747 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E3427195490CB598A30469 /* Status.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F1C57E4E68DD93571068A72C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7E62F6D3A01DECEB71835A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 96F7FCF12A9CE16C428A2ED8;
+			remoteInfo = "Branch Watch Widget";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		47014F6DEBE7820E12CA9827 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				47D286B933FF5FE45A7745CC /* Branch Watch Widget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		076FD11EE2A6058B2304EE20 /* BranchWatchWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchWatchWidget.swift; sourceTree = "<group>"; };
+		0B3C998B6A07C7FA4EEBA78F /* Branch Watch Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Branch Watch Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		22DC555DD935C8DBB069C6D5 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
+		29E3427195490CB598A30469 /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
+		55A246265B662F80D382388A /* BranchWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchWatchApp.swift; sourceTree = "<group>"; };
+		639D4C561D7F5858C80F018A /* Monitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitor.swift; sourceTree = "<group>"; };
+		6EF7A65F59B97099A6090152 /* StatusPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPanel.swift; sourceTree = "<group>"; };
+		7434E08D4B95CE8A21A456DC /* Branch Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Branch Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A9EF23188AC0B46C85FEE5C8 /* StatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusTests.swift; sourceTree = "<group>"; };
+		B949DD56386042A3870D0DC0 /* BranchStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchStyle.swift; sourceTree = "<group>"; };
+		BEB1796975D6944AB675EEE3 /* Branch Watch Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Branch Watch Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		50E09970887E4DFA73B8E5DC = {
+			isa = PBXGroup;
+			children = (
+				F4BE9971AEF11B8373531CCB /* App */,
+				F95A74080E6742040ADA2093 /* Shared */,
+				F1A2B7F750C5C2BC036BEDAB /* Tests */,
+				A7D7535232640E2E39CAC4EF /* Widget */,
+				97908A8AE3323B3C6B00DB34 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		97908A8AE3323B3C6B00DB34 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BEB1796975D6944AB675EEE3 /* Branch Watch Tests.xctest */,
+				0B3C998B6A07C7FA4EEBA78F /* Branch Watch Widget.appex */,
+				7434E08D4B95CE8A21A456DC /* Branch Watch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A7D7535232640E2E39CAC4EF /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				076FD11EE2A6058B2304EE20 /* BranchWatchWidget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		F1A2B7F750C5C2BC036BEDAB /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				A9EF23188AC0B46C85FEE5C8 /* StatusTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		F4BE9971AEF11B8373531CCB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				55A246265B662F80D382388A /* BranchWatchApp.swift */,
+				639D4C561D7F5858C80F018A /* Monitor.swift */,
+				22DC555DD935C8DBB069C6D5 /* PreferencesView.swift */,
+				6EF7A65F59B97099A6090152 /* StatusPanel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F95A74080E6742040ADA2093 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B949DD56386042A3870D0DC0 /* BranchStyle.swift */,
+				29E3427195490CB598A30469 /* Status.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0FF2436B2514A477A2190A77 /* Branch Watch Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00745CE261CE37D7851E038B /* Build configuration list for PBXNativeTarget "Branch Watch Tests" */;
+			buildPhases = (
+				D52D67A674C9EB334D838755 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Branch Watch Tests";
+			packageProductDependencies = (
+			);
+			productName = "Branch Watch Tests";
+			productReference = BEB1796975D6944AB675EEE3 /* Branch Watch Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		1A2874C732C921B03C65D362 /* Branch Watch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B109740D1640C1322BEAB59 /* Build configuration list for PBXNativeTarget "Branch Watch" */;
+			buildPhases = (
+				6C7858EF6658D78812400F4B /* Sources */,
+				47014F6DEBE7820E12CA9827 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9F53DAFB1D16590EEB5E1CC0 /* PBXTargetDependency */,
+			);
+			name = "Branch Watch";
+			packageProductDependencies = (
+			);
+			productName = "Branch Watch";
+			productReference = 7434E08D4B95CE8A21A456DC /* Branch Watch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		96F7FCF12A9CE16C428A2ED8 /* Branch Watch Widget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2AB1FB322CC8ECD85DB0FD5B /* Build configuration list for PBXNativeTarget "Branch Watch Widget" */;
+			buildPhases = (
+				F22A0BCA1E7D53339AFC588A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Branch Watch Widget";
+			packageProductDependencies = (
+			);
+			productName = "Branch Watch Widget";
+			productReference = 0B3C998B6A07C7FA4EEBA78F /* Branch Watch Widget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6F7E62F6D3A01DECEB71835A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0FF2436B2514A477A2190A77 = {
+						ProvisioningStyle = Manual;
+					};
+					1A2874C732C921B03C65D362 = {
+						ProvisioningStyle = Manual;
+					};
+					96F7FCF12A9CE16C428A2ED8 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = B3111267E68DA5A943E11902 /* Build configuration list for PBXProject "Branch Watch" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 50E09970887E4DFA73B8E5DC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 97908A8AE3323B3C6B00DB34 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1A2874C732C921B03C65D362 /* Branch Watch */,
+				96F7FCF12A9CE16C428A2ED8 /* Branch Watch Widget */,
+				0FF2436B2514A477A2190A77 /* Branch Watch Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6C7858EF6658D78812400F4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D54DC81C1F802E57FD998547 /* BranchStyle.swift in Sources */,
+				40FC573DAD1AB45B8AAC1F41 /* BranchWatchApp.swift in Sources */,
+				673D3AD40184EAA13C828374 /* Monitor.swift in Sources */,
+				DCDDC7D188F9385B65CD035C /* PreferencesView.swift in Sources */,
+				CAEB8AD118227830D3ABE558 /* Status.swift in Sources */,
+				87316B206E47C14EE45560E0 /* StatusPanel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D52D67A674C9EB334D838755 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00CACE53AA93B7E1058F2A89 /* BranchStyle.swift in Sources */,
+				7006F201DD85F2AE0A7A790B /* Status.swift in Sources */,
+				6E59C2452FF68540DE1A883E /* StatusTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F22A0BCA1E7D53339AFC588A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D3F36606CF8F3E05FC444CBB /* BranchStyle.swift in Sources */,
+				BEEFE087032ED51E02014DA2 /* BranchWatchWidget.swift in Sources */,
+				FF4E825153C2C1EAE31C4747 /* Status.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9F53DAFB1D16590EEB5E1CC0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 96F7FCF12A9CE16C428A2ED8 /* Branch Watch Widget */;
+			targetProxy = F1C57E4E68DD93571068A72C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		207C171DAEDF7C068E5E11E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "$(BRANCH_WATCH_ENTITLEMENTS)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisjdavis.branchwatch;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		28D37FA692356FDF6212BB62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisjdavis.branchwatch.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		45EEAA13FC7923888EE23E45 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "$(BRANCH_WATCH_ENTITLEMENTS)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisjdavis.branchwatch;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		4A24E9A4B534F3F5021B03AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(BRANCH_WATCH_ENTITLEMENTS)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisjdavis.branchwatch.widget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		8CB0C1EF4BE4C22EC4570EED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisjdavis.branchwatch.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9BBF460D50AAB52357067024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BRANCH_WATCH_ENTITLEMENTS = Config/Local.entitlements;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BB211CF3D7D2A6E30C3AE661 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BRANCH_WATCH_ENTITLEMENTS = Config/Local.entitlements;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F9A4127D91CB95733604F488 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(BRANCH_WATCH_ENTITLEMENTS)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisjdavis.branchwatch.widget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00745CE261CE37D7851E038B /* Build configuration list for PBXNativeTarget "Branch Watch Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CB0C1EF4BE4C22EC4570EED /* Debug */,
+				28D37FA692356FDF6212BB62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2AB1FB322CC8ECD85DB0FD5B /* Build configuration list for PBXNativeTarget "Branch Watch Widget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9A4127D91CB95733604F488 /* Debug */,
+				4A24E9A4B534F3F5021B03AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9B109740D1640C1322BEAB59 /* Build configuration list for PBXNativeTarget "Branch Watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45EEAA13FC7923888EE23E45 /* Debug */,
+				207C171DAEDF7C068E5E11E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B3111267E68DA5A943E11902 /* Build configuration list for PBXProject "Branch Watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB211CF3D7D2A6E30C3AE661 /* Debug */,
+				9BBF460D50AAB52357067024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6F7E62F6D3A01DECEB71835A /* Project object */;
+}
