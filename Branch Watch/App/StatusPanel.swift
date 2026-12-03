@@ -7,6 +7,7 @@ struct StatusPanel: View {
     let showSettings: () -> Void
     let checkForUpdates: () -> Void
     let closePanel: () -> Void
+    let resizePanel: (Int) -> Void
     @State private var showsOptions = false
     @FocusState private var settingsIsFocused: Bool
     private let optionsWidth: CGFloat = 156
@@ -16,17 +17,21 @@ struct StatusPanel: View {
     private var reading: StatusReading { monitor.reading }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            header
-            hero.padding(.top, 10)
-            summary.padding(.top, 11)
-            serviceSection.padding(.top, 15)
-            footer.padding(.top, 19)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                header
+                hero.padding(.top, 10)
+                summary.padding(.top, 11)
+                serviceSection.padding(.top, 15)
+                footer.padding(.top, 19)
+            }
+            .padding(.horizontal, 14)
+            .padding(.top, 13)
+            .padding(.bottom, 14)
         }
-        .padding(.horizontal, 14)
-        .padding(.top, 13)
-        .padding(.bottom, 14)
-        .frame(width: MenuPanel.contentSize.width, height: MenuPanel.contentSize.height, alignment: .topLeading)
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(width: MenuPanel.width)
+        .onChange(of: monitor.watchedServices.count) { _, count in resizePanel(count) }
         .background(Color(hex: 0x181326))
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .accessibilityHidden(showsOptions)
@@ -266,24 +271,17 @@ struct StatusPanel: View {
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(BranchPalette.link)
                     .padding(.horizontal, 10)
-                    .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
+                    .frame(maxWidth: .infinity, minHeight: MenuPanel.serviceTileHeight, alignment: .leading)
                     .branchSurface(BranchPalette.tile, border: BranchPalette.border, radius: 10)
-                Spacer(minLength: 0)
-            } else if services.count > 4 {
-                ScrollView {
-                    serviceGrid(services)
-                }
-                .scrollIndicators(.hidden)
             } else {
                 serviceGrid(services)
-                Spacer(minLength: 0)
             }
         }
-        .frame(height: 125, alignment: .topLeading)
     }
 
     private func serviceGrid(_ services: [GitHubService]) -> some View {
-        LazyVGrid(columns: [.init(.flexible(), spacing: 10), .init(.flexible())], spacing: 6) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: MenuPanel.serviceColumns),
+                  spacing: MenuPanel.serviceRowSpacing) {
             ForEach(services) { service in
                 serviceTile(service)
             }
@@ -310,7 +308,8 @@ struct StatusPanel: View {
             }
         }
         .padding(.horizontal, 10)
-        .frame(maxWidth: .infinity, minHeight: 46, maxHeight: 46, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(height: MenuPanel.serviceTileHeight)
         .branchSurface(tileBackground, border: highlighted ? tilePalette.border : BranchPalette.border, radius: 10)
         .accessibilityElement(children: .combine)
     }

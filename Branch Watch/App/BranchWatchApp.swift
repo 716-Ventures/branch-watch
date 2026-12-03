@@ -37,14 +37,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Task { @MainActor in self?.updateStatusIcon() }
         }
         menuPanel.onDismiss = { [weak self] in self?.playback.isVisible = false }
-        menuPanel.contentViewController = NSHostingController(rootView: StatusPanel(
+        let panelController = NSHostingController(rootView: StatusPanel(
             monitor: monitor,
             playback: playback,
             updates: updates,
             showSettings: { [weak self] in self?.openSettings() },
             checkForUpdates: { [weak self] in self?.checkForUpdates() },
-            closePanel: { [weak self] in self?.menuPanel.dismiss() }
+            closePanel: { [weak self] in self?.menuPanel.dismiss() },
+            resizePanel: { [weak self] count in self?.menuPanel.resize(forServiceCount: count) }
         ))
+        panelController.sizingOptions = []
+        menuPanel.contentViewController = panelController
         updateStatusIcon()
         stateTask = Task { [weak self, monitor] in
             for await _ in monitor.$reading.values {
@@ -81,7 +84,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         guard let button = statusItem.button else { return }
-        menuPanel.show(below: button)
+        menuPanel.show(below: button, serviceCount: monitor.watchedServices.count)
         playback.isVisible = menuPanel.isVisible
     }
 
