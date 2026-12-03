@@ -1,4 +1,6 @@
-<img src="docs/branch-watch-icon.png" width="128" height="128" alt="Branch Watch’s green mascot in its all-good state">
+<p align="center">
+  <img src="docs/branch-watch-mascot.png" width="460" alt="Branch Watch’s green mascot with its branch antenna">
+</p>
 
 # Branch Watch
 
