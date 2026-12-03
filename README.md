@@ -6,7 +6,24 @@
 
 Branch Watch is the spiritual successor to [**GitStatus**](https://github.com/chrisjdavis/GitStatus), the very first Mac app I built. I wanted a quick way to tell whether GitHub was down. Branch Watch brings that idea back to the menu bar and adds desktop widgets for checking individual GitHub services at a glance.
 
-<img src="docs/status/overview.png" width="100%" alt="Branch Watch mascot states, left to right: normal (green), degraded (amber), major outage (pink), and stale (lavender).">
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="25%">Normal</th>
+      <th width="25%">Degraded</th>
+      <th width="25%">Major outage</th>
+      <th width="25%">Stale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="docs/status/operational.png" width="100%" alt="Green, smiling mascot"></td>
+      <td align="center"><img src="docs/status/degraded.png" width="100%" alt="Amber mascot with a wavy mouth"></td>
+      <td align="center"><img src="docs/status/outage.png" width="100%" alt="Pink, startled mascot"></td>
+      <td align="center"><img src="docs/status/stale.png" width="100%" alt="Lavender, sleeping mascot"></td>
+    </tr>
+  </tbody>
+</table>
 
 ## What it does
 
