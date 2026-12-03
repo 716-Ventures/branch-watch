@@ -4,6 +4,8 @@
 <dict>
 	<key>BranchWatchAppGroup</key>
 	<string>$(BRANCH_WATCH_APP_GROUP)</string>
+	<key>BranchWatchUpdateChannel</key>
+	<string>$(BRANCH_WATCH_UPDATE_CHANNEL)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -25,6 +27,18 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSUIElement</key>
+	<true/>
+	<key>SUAllowsAutomaticUpdates</key>
+	<false/>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/716-Ventures/branch-watch/main/updates/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>PKEXXcjilPUzaXaGiqDXyGFdez5jGZnl7vd2kBW5kf0=</string>
+	<key>SUVerifyUpdateBeforeExtraction</key>
 	<true/>
 </dict>
 </plist>

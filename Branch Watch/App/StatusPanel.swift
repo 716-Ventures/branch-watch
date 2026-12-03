@@ -3,7 +3,9 @@ import SwiftUI
 struct StatusPanel: View {
     @ObservedObject var monitor: Monitor
     @ObservedObject var playback: MascotPlayback
+    @ObservedObject var updates: AppUpdates
     let showSettings: () -> Void
+    let checkForUpdates: () -> Void
     let closePanel: () -> Void
     @State private var showsOptions = false
     @FocusState private var settingsIsFocused: Bool
@@ -89,6 +91,12 @@ struct StatusPanel: View {
             }
             .keyboardShortcut(",")
             .focused($settingsIsFocused)
+            option("Check for Updates…") {
+                showsOptions = false
+                checkForUpdates()
+            }
+            .disabled(!updates.canCheckForUpdates)
+            .foregroundStyle(updates.canCheckForUpdates ? BranchPalette.ink : BranchPalette.muted)
             Divider()
             option("Quit Branch Watch") { NSApp.terminate(nil) }
                 .keyboardShortcut("q")

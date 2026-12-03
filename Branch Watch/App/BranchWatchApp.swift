@@ -13,6 +13,7 @@ struct BranchWatchApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let monitor = Monitor()
+    private let updates = AppUpdates()
     private let playback = MascotPlayback()
     private let statusItem = NSStatusBar.system.statusItem(withLength: 32)
     private let menuPanel = MenuPanel()
@@ -28,6 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        updates.start()
         guard let button = statusItem.button else { return }
         button.target = self
         button.action = #selector(togglePanel)
@@ -38,7 +40,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menuPanel.contentViewController = NSHostingController(rootView: StatusPanel(
             monitor: monitor,
             playback: playback,
+            updates: updates,
             showSettings: { [weak self] in self?.openSettings() },
+            checkForUpdates: { [weak self] in self?.checkForUpdates() },
             closePanel: { [weak self] in self?.menuPanel.dismiss() }
         ))
         updateStatusIcon()
@@ -80,13 +84,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         playback.isVisible = menuPanel.isVisible
     }
 
+    private func checkForUpdates() {
+        menuPanel.dismiss()
+        NSApp.activate()
+        updates.checkForUpdates()
+    }
+
     private func openSettings() {
         menuPanel.dismiss()
         let window: NSWindow
         if let settingsWindow {
             window = settingsWindow
         } else {
-            window = NSWindow(contentViewController: NSHostingController(rootView: PreferencesView(monitor: monitor)))
+            window = NSWindow(contentViewController: NSHostingController(
+                rootView: PreferencesView(monitor: monitor, updates: updates)
+            ))
             window.title = "Branch Watch Settings"
             window.styleMask = [.titled, .closable, .miniaturizable]
             window.isReleasedWhenClosed = false

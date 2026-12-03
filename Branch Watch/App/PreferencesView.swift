@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PreferencesView: View {
     @ObservedObject var monitor: Monitor
+    @ObservedObject var updates: AppUpdates
 
     var body: some View {
         Form {
@@ -21,6 +22,13 @@ struct PreferencesView: View {
                 if let message = monitor.preferencesMessage {
                     Text(message).font(.callout).foregroundStyle(.secondary)
                 }
+            }
+            Section("Software updates") {
+                Toggle("Check for updates automatically", isOn: Binding(
+                    get: { updates.automaticallyChecksForUpdates },
+                    set: updates.setAutomaticChecks
+                ))
+                .toggleStyle(.switch)
             }
             Section("Watched services") {
                 ForEach(monitor.services) { service in

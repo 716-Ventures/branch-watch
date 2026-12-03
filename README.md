@@ -34,6 +34,7 @@ Hey there, I'm Chris, I make rad things for rad people and if you are here readi
 - **Watched services and alerts** — Choose services like Actions or Pull Requests and opt in to macOS notifications when they degrade or recover.
 - **Small and wide desktop widgets** — The small widget shows the overall status and last check. The wide widget adds an incident summary and up to four watched services, giving disrupted services priority when space is limited.
 - **Automatic checks** — Branch Watch checks GitHub’s public feed on launch, after wake, and every three minutes while your Mac is awake. You can refresh manually or enable launch at login. No GitHub account or API token is required.
+- **App updates** — Branch Watch checks for new builds in the background, usually once a day. When one is available, **Open GitHub Releases** takes you to the [releases page](https://github.com/716-Ventures/branch-watch/releases) to download and install it yourself. Use **Check for Updates…** in the gear menu or change automatic checks in **Settings**.
 
 ## Run locally
 
@@ -51,9 +52,9 @@ XcodeGen can regenerate the checked-in project from [project.yml](Branch%20Watch
 
 ## Signing and distribution
 
-For app and widget builds signed by the same Apple team, set `BRANCH_WATCH_APP_GROUP` on both targets to your macOS App Group, for example `TEAMID.com.chrisjdavis.branchwatch`. Set `BRANCH_WATCH_ENTITLEMENTS` to `Config/Shared.entitlements` and use that team’s signing identity for both targets. The widget can then read recent results and your watched-service settings from the shared container. It checks GitHub directly when it needs a newer result.
+For app and widget builds signed by the same Apple team, set `BRANCH_WATCH_APP_GROUP` on both targets to your macOS App Group, such as `TEAMID.com.chrisjdavis.branchwatch`. Set `BRANCH_WATCH_ENTITLEMENTS=Config/Shared.entitlements` and use that team’s signing identity for both targets. The widget can then read recent results and your watched-service settings from the shared container. It checks GitHub directly when it needs a newer result.
 
-Public downloads outside the Mac App Store require Developer ID signing and notarization.
+Public downloads outside the Mac App Store require Developer ID signing and notarization. See [Publishing updates](updates/README.md) for how to publish a release and announce it in the Sparkle feed.
 
 ## License
 

@@ -7,10 +7,15 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: 6
+    CURRENT_PROJECT_VERSION: 8
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
     BRANCH_WATCH_ENTITLEMENTS: Config/Local.entitlements
+    BRANCH_WATCH_UPDATE_CHANNEL: preview
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.1
 targets:
   Branch Watch:
     type: application
@@ -24,12 +29,23 @@ targets:
         CFBundleIconFile: BranchWatch.icns
         LSUIElement: true
         BranchWatchAppGroup: $(BRANCH_WATCH_APP_GROUP)
+        BranchWatchUpdateChannel: $(BRANCH_WATCH_UPDATE_CHANNEL)
+        SUFeedURL: https://raw.githubusercontent.com/716-Ventures/branch-watch/main/updates/appcast.xml
+        SUPublicEDKey: PKEXXcjilPUzaXaGiqDXyGFdez5jGZnl7vd2kBW5kf0=
+        SUEnableAutomaticChecks: true
+        SUAutomaticallyUpdate: false
+        SUAllowsAutomaticUpdates: false
+        SUVerifyUpdateBeforeExtraction: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.chrisjdavis.branchwatch
         CODE_SIGN_ENTITLEMENTS: $(BRANCH_WATCH_ENTITLEMENTS)
         ENABLE_HARDENED_RUNTIME: YES
+      configs:
+        Debug:
+          ENABLE_HARDENED_RUNTIME: NO
     dependencies:
+      - package: Sparkle
       - target: Branch Watch Widget
         embed: true
         codeSign: true
