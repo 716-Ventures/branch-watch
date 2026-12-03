@@ -25,6 +25,8 @@ Branch Watch is the spiritual successor to [**GitStatus**](https://github.com/ch
   </tbody>
 </table>
 
+Hey there, I'm Chris, I make rad things for rad people and if you are here reading this, congrats you're rad. If you find this useful, I hear rad people like to show their appreciation, by tipping the human behind the curtain, so if you are so inclined, Buy Me a Coffee ([https://buymeacoffee.com/chrisjdavis](https://buymeacoffee.com/chrisjdavis)). Supporting independent developers is Punk Rock.
+
 ## What it does
 
 - **Menu bar status** — The mascot changes color and expression when GitHub is healthy, degraded, experiencing a major outage, or showing stale data.
