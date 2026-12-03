@@ -1,0 +1,33 @@
+<img src="docs/branch-watch-icon.png" width="128" height="128" alt="Branch Watch’s green mascot in its all-good state">
+
+# Branch Watch
+
+Branch Watch is the spiritual successor to **GitStatus**, the very first Mac app I built. I wanted a quick way to tell whether GitHub was down. Branch Watch brings that idea back to the menu bar and adds desktop widgets for checking individual GitHub services at a glance.
+
+## What it does
+
+- **Menu bar status** — The mascot changes color and expression when GitHub is healthy, degraded, experiencing a major outage, or showing stale data.
+- **Incident details** — Open the panel to see what GitHub reports, which watched services are affected, and when the last check succeeded. Active incidents link to their GitHub Status pages.
+- **Watched services and alerts** — Choose services like Actions or Pull Requests and opt in to macOS notifications when they degrade or recover.
+- **Small and wide desktop widgets** — The small widget shows the overall status and last check. The wide widget adds an incident summary and up to four watched services, giving disrupted services priority when space is limited.
+- **Automatic checks** — Branch Watch checks GitHub’s public feed on launch, after wake, and every three minutes while your Mac is awake. You can refresh manually or enable launch at login. No GitHub account or API token is required.
+
+## Run locally
+
+Branch Watch requires macOS 14 Sonoma or later. Open [the Xcode project](Branch%20Watch/Branch%20Watch.xcodeproj), select the **Branch Watch** scheme, and run it. Click the mascot in the menu bar to open the panel.
+
+To add a widget, Control-click the desktop, choose **Edit Widgets**, search for **Branch Watch**, and pick a size. macOS controls when widgets redraw. Local builds use the four default watched services when the widget cannot access shared settings.
+
+Run tests with **Product → Test** in Xcode or from the repository root:
+
+```sh
+xcodebuild -project "Branch Watch/Branch Watch.xcodeproj" -scheme "Branch Watch" -destination "platform=macOS" test
+```
+
+XcodeGen can regenerate the checked-in project from [project.yml](Branch%20Watch/project.yml).
+
+## Signing and distribution
+
+For app and widget builds signed by the same Apple team, set `BRANCH_WATCH_APP_GROUP` on both targets to your macOS App Group, for example `TEAMID.com.chrisjdavis.branchwatch`. Set `BRANCH_WATCH_ENTITLEMENTS` to `Config/Shared.entitlements` and use that team’s signing identity for both targets. The widget can then read recent results and your watched-service settings from the shared container. It checks GitHub directly when it needs a newer result.
+
+Public downloads outside the Mac App Store require Developer ID signing and notarization.
