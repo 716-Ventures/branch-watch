@@ -25,7 +25,7 @@ Branch Watch is the spiritual successor to [**GitStatus**](https://github.com/ch
   </tbody>
 </table>
 
-Hey there, I'm Chris, I make rad things for rad people and if you are here reading this, congrats you're rad. If you find this useful, I hear rad people like to show their appreciation, by tipping the human behind the curtain. If you are so inclined, [Buy Me a Coffee](https://buymeacoffee.com/chrisjdavis). Supporting independent developers is Punk Rock.
+Hey there, I'm Chris, I make rad things for rad people and if you are here reading this, congrats you're rad. If you find this useful, I hear rad people like to show their appreciation, by tipping the human behind the curtain. If you are so inclined, you could [Buy Me a Coffee](https://buymeacoffee.com/chrisjdavis). Supporting independent developers is Punk Rock.
 
 ## What it does
 
