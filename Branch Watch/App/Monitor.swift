@@ -12,20 +12,18 @@ final class Monitor: NSObject, ObservableObject, UNUserNotificationCenterDelegat
     @Published private(set) var notificationsEnabled = false
     @Published private(set) var loginStatus = SMAppService.mainApp.status
     @Published private(set) var preferencesMessage: String?
-    @Published var watchedIDs: Set<String> {
+    @Published private(set) var watchedIDs: Set<String> {
         didSet { UserDefaults.standard.set(Array(watchedIDs), forKey: "watchedServiceIDs") }
     }
 
     private var timer: Timer?
     private var wakeObserver: NSObjectProtocol?
-    private var lastLocalWidgetRequest: Date?
-    private var previousHealth: StatusSnapshot?
+    private var hasRequestedWidgetReload = false
 
     override init() {
         let saved = UserDefaults.standard.stringArray(forKey: "watchedServiceIDs")
         watchedIDs = Set(saved ?? GitHubService.defaultIDs)
         super.init()
-        previousHealth = reading.snapshot
     }
 
     var state: WatchState { reading.state(at: now, timeout: StatusClient.appTimeout) }
@@ -33,13 +31,12 @@ final class Monitor: NSObject, ObservableObject, UNUserNotificationCenterDelegat
     var services: [GitHubService] { reading.snapshot?.components ?? GitHubService.defaults }
 
     var watchedServices: [GitHubService] {
-        let defaults = GitHubService.defaultIDs
-        let selected = services.filter { watchedIDs.contains($0.id) }
-        return defaults.compactMap { id in selected.first { $0.id == id } }
-            + selected.filter { !defaults.contains($0.id) }
+        StatusSnapshot.watchedServices(in: services, ids: watchedIDs)
     }
 
     func start() {
+        guard timer == nil else { return }
+        StatusCache.shareWatchedIDs(watchedIDs)
         UNUserNotificationCenter.current().delegate = self
         timer = Timer.scheduledTimer(withTimeInterval: StatusClient.pollInterval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.refresh() }
@@ -55,42 +52,41 @@ final class Monitor: NSObject, ObservableObject, UNUserNotificationCenterDelegat
     }
 
     func refresh() {
-        now = .now
         guard !isRefreshing else { return }
+        now = .now
         isRefreshing = true
         Task {
             defer { isRefreshing = false }
-            let previousReading = reading
-            do {
-                let snapshot = try await StatusClient.fetch()
-                now = snapshot.checkedAt
-                reading = StatusReading(snapshot: snapshot, failedAt: nil)
-                if let previousHealth, notificationsEnabled {
-                    for change in snapshot.changes(since: previousHealth, watching: watchedIDs) {
-                        await send(change)
-                    }
-                }
-                previousHealth = snapshot
-            } catch {
-                now = .now
-                reading = StatusReading(snapshot: reading.snapshot, failedAt: now)
-            }
-            StatusCache.save(reading, share: true)
-            let previousState = previousReading.state(at: now, timeout: StatusClient.appTimeout)
-            let changed = previousState != state
-                || previousReading.snapshot?.impactedServices != reading.snapshot?.impactedServices
-                || previousReading.snapshot?.activeIncident != reading.snapshot?.activeIncident
-                || (previousReading.failedAt == nil) != (reading.failedAt == nil)
-            if changed || (previousReading.snapshot == nil && reading.snapshot != nil)
-                || lastLocalWidgetRequest == nil {
-                WidgetCenter.shared.reloadTimelines(ofKind: StatusClient.widgetKind)
-                lastLocalWidgetRequest = now
+            let previous = reading
+            let latest = await StatusClient.refresh(lastKnown: previous.snapshot)
+            now = latest.failedAt ?? latest.snapshot?.checkedAt ?? .now
+            reading = latest
+            StatusCache.save(latest, share: true)
+            reloadWidgetIfNeeded(previous: previous, latest: latest)
+
+            guard latest.failedAt == nil, notificationsEnabled,
+                  let snapshot = latest.snapshot, let previousSnapshot = previous.snapshot else { return }
+            for change in snapshot.changes(since: previousSnapshot, watching: watchedIDs) {
+                await send(change, incidentID: snapshot.activeIncident?.id)
             }
         }
     }
 
+    private func reloadWidgetIfNeeded(previous: StatusReading, latest: StatusReading) {
+        let widgetWatchIDs = StatusCache.sharedWatchedIDs() ?? Set(GitHubService.defaultIDs)
+        let before = WidgetStatus(reading: previous, at: now, watching: widgetWatchIDs)
+        let after = WidgetStatus(reading: latest, at: now, watching: widgetWatchIDs)
+        guard !hasRequestedWidgetReload || before != after else { return }
+        WidgetCenter.shared.reloadTimelines(ofKind: StatusClient.widgetKind)
+        hasRequestedWidgetReload = true
+    }
+
     func toggleWatch(_ id: String, enabled: Bool) {
+        guard watchedIDs.contains(id) != enabled else { return }
         if enabled { watchedIDs.insert(id) } else { watchedIDs.remove(id) }
+        if StatusCache.shareWatchedIDs(watchedIDs) {
+            WidgetCenter.shared.reloadTimelines(ofKind: StatusClient.widgetKind)
+        }
     }
 
     func loadPreferences() async {
@@ -129,12 +125,14 @@ final class Monitor: NSObject, ObservableObject, UNUserNotificationCenterDelegat
         loginStatus = SMAppService.mainApp.status
     }
 
-    private func send(_ change: StatusSnapshot.Change) async {
+    private func send(_ change: StatusSnapshot.Change, incidentID: String?) async {
         let content = UNMutableNotificationContent()
         content.title = change.recovered ? "\(change.service.name) recovered" : "\(change.service.name) · \(change.service.health.title)"
         content.body = change.recovered ? "GitHub reports normal operation." : "GitHub reports a change to this service."
         content.sound = .default
-        content.userInfo["url"] = (reading.snapshot?.activeIncident?.url ?? StatusClient.homepage).absoluteString
+        if !change.recovered, let incidentID {
+            content.userInfo["incidentID"] = incidentID
+        }
         try? await UNUserNotificationCenter.current().add(
             UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
         )
@@ -149,9 +147,8 @@ final class Monitor: NSObject, ObservableObject, UNUserNotificationCenterDelegat
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
     ) async {
-        let value = response.notification.request.content.userInfo["url"] as? String
-        await MainActor.run {
-            if let value, let url = URL(string: value) { NSWorkspace.shared.open(url) }
-        }
+        let incidentID = response.notification.request.content.userInfo["incidentID"] as? String
+        let destination = incidentID.flatMap(StatusClient.incidentURL) ?? StatusClient.homepage
+        await MainActor.run { _ = NSWorkspace.shared.open(destination) }
     }
 }

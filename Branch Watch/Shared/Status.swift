@@ -61,10 +61,9 @@ struct GitHubIncident: Codable, Identifiable, Equatable {
     let name: String
     let status: String
     let impact: String
-    let shortlink: URL?
 
     var phase: String { status.replacingOccurrences(of: "_", with: " ").capitalized }
-    var url: URL { shortlink?.scheme == "https" ? shortlink ?? StatusClient.historyURL : StatusClient.historyURL }
+    var url: URL { StatusClient.incidentURL(id) ?? StatusClient.historyURL }
 }
 
 struct StatusSnapshot: Codable, Equatable {
@@ -87,12 +86,21 @@ struct StatusSnapshot: Codable, Equatable {
         components.filter { $0.health.isDisruption }.sorted { $0.health.rank > $1.health.rank }
     }
 
+    static func watchedServices(in services: [GitHubService], ids: Set<String>) -> [GitHubService] {
+        let selected = services.filter { ids.contains($0.id) }
+        let defaults = GitHubService.defaultIDs
+        return defaults.compactMap { id in selected.first { $0.id == id } }
+            + selected.filter { !defaults.contains($0.id) }
+    }
+
     var state: WatchState {
-        if status.indicator == "critical" || impactedServices.first?.health == .outage || activeIncident?.impact == "critical" {
+        let highestServiceRank = components.lazy.map(\.health.rank).max() ?? 0
+        let incident = activeIncident
+        if status.indicator == "critical" || highestServiceRank == ServiceHealth.outage.rank || incident?.impact == "critical" {
             return .outage
         }
         if ["major", "minor", "maintenance"].contains(status.indicator)
-            || components.contains(where: { $0.health.rank > 0 }) || activeIncident != nil {
+            || highestServiceRank > 0 || incident != nil {
             return .degraded
         }
         return status.indicator == "none" ? .operational : .stale
@@ -126,89 +134,26 @@ struct StatusReading: Codable, Equatable {
         return snapshot.state
     }
 
+    func destination(for state: WatchState) -> URL {
+        guard state != .stale else { return StatusClient.homepage }
+        return snapshot?.activeIncident?.url ?? StatusClient.homepage
+    }
+
     func headline(for state: WatchState, compact: Bool = false) -> String {
         switch state {
         case .operational:
-            "All systems go"
+            return "All systems go"
         case .outage:
-            "Major outage"
+            return "Major outage"
         case .stale:
-            snapshot != nil ? "Status may be stale" : failedAt != nil ? "Status unavailable" : "Checking status…"
+            if snapshot != nil { return "Status may be stale" }
+            return failedAt != nil ? "Status unavailable" : "Checking status…"
         case .degraded:
-            if let service = snapshot?.impactedServices.first, snapshot?.impactedServices.count == 1 {
-                compact ? "\(service.name) degraded" : "\(service.name) is degraded"
-            } else if snapshot?.status.indicator == "maintenance" {
-                "Under maintenance"
-            } else {
-                "GitHub is degraded"
+            let affected = snapshot?.components.filter { $0.health.isDisruption }
+            if let affected, affected.count == 1, let service = affected.first {
+                return compact ? "\(service.name) degraded" : "\(service.name) is degraded"
             }
+            return snapshot?.status.indicator == "maintenance" ? "Under maintenance" : "GitHub is degraded"
         }
-    }
-}
-
-enum StatusClient {
-    static let homepage = URL(string: "https://www.githubstatus.com/")!
-    static let historyURL = homepage.appending(path: "history")
-    static let endpoint = homepage.appending(path: "api/v2/summary.json")
-    static let pollInterval: TimeInterval = 180
-    static let appTimeout: TimeInterval = 12 * 60
-    static let widgetTimeout: TimeInterval = 35 * 60
-    static let widgetKind = "BranchWatchStatus"
-
-    private struct Feed: Decodable {
-        let status: StatusSnapshot.Rollup
-        let components: [GitHubService]
-        let incidents: [GitHubIncident]
-    }
-
-    static func fetch() async throws -> StatusSnapshot {
-        let request = URLRequest(url: endpoint, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
-        let (data, response) = try await URLSession.shared.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
-        return try decode(data, checkedAt: .now)
-    }
-
-    static func decode(_ data: Data, checkedAt: Date) throws -> StatusSnapshot {
-        let feed = try JSONDecoder().decode(Feed.self, from: data)
-        return StatusSnapshot(
-            checkedAt: checkedAt,
-            status: feed.status,
-            components: feed.components.filter { !$0.name.hasPrefix("Visit www.githubstatus.com") },
-            incidents: feed.incidents.filter { !["resolved", "postmortem"].contains($0.status) }
-        )
-    }
-}
-
-enum StatusCache {
-    private static let key = "githubStatusReading"
-    private static var file: URL? {
-        guard let group = Bundle.main.object(forInfoDictionaryKey: "BranchWatchAppGroup") as? String,
-              !group.isEmpty else { return nil }
-        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?
-            .appending(path: "status.json")
-    }
-
-    static func sharedReading() -> StatusReading? {
-        guard let file, let data = try? Data(contentsOf: file) else { return nil }
-        return decode(data)
-    }
-
-    static func localReading() -> StatusReading? {
-        guard let data = UserDefaults.standard.data(forKey: key) else { return nil }
-        return decode(data)
-    }
-
-    static func save(_ reading: StatusReading, share: Bool = false) {
-        guard let data = try? JSONEncoder().encode(reading) else { return }
-        UserDefaults.standard.set(data, forKey: key)
-        if share, let file {
-            try? data.write(to: file, options: .atomic)
-        }
-    }
-
-    private static func decode(_ data: Data) -> StatusReading? {
-        try? JSONDecoder().decode(StatusReading.self, from: data)
     }
 }

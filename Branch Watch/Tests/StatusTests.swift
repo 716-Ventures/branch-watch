@@ -54,7 +54,59 @@ final class StatusTests: XCTestCase {
         XCTAssertEqual(feed.state, .degraded)
         XCTAssertEqual(feed.incidents.count, 2)
         XCTAssertEqual(feed.activeIncident?.id, "identified")
-        XCTAssertEqual(feed.activeIncident?.url.host, "stspg.io")
+        XCTAssertEqual(feed.activeIncident?.url.absoluteString, "https://www.githubstatus.com/incidents/identified")
+    }
+
+    func testIncidentDestinationRequiresASingleIdentifier() {
+        XCTAssertEqual(
+            StatusClient.incidentURL("abc123")?.absoluteString,
+            "https://www.githubstatus.com/incidents/abc123"
+        )
+        for invalid in ["", "../history", "abc%2f123", "abc?x=1", "abc#tag", "abc/123", "abcé", String(repeating: "a", count: 65)] {
+            XCTAssertNil(StatusClient.incidentURL(invalid), invalid)
+        }
+        let incident = GitHubIncident(id: "../history", name: "Example", status: "identified", impact: "major")
+        XCTAssertEqual(incident.url, StatusClient.historyURL)
+    }
+
+    func testFeedRejectsEmptyAndDuplicateComponents() {
+        let service = #"{"id":"abc123","name":"Actions","status":"operational"}"#
+        for components in ["[]", "[\(service),\(service)]"] {
+            let feed = """
+            {
+              "status": {"indicator":"none", "description":"Example"},
+              "components": \(components),
+              "incidents": []
+            }
+            """
+            XCTAssertThrowsError(try StatusClient.decode(Data(feed.utf8), checkedAt: now))
+        }
+    }
+
+    func testWideWidgetPrioritizesAffectedWatchedServicesWhenSpaceIsLimited() {
+        let defaults = GitHubService.defaults.map { GitHubService(id: $0.id, name: $0.name, health: .operational) }
+        let extra = GitHubService(id: "pages", name: "Pages", health: .degraded)
+        let snapshot = StatusSnapshot(
+            checkedAt: now, status: .init(indicator: "minor", description: "Degraded"),
+            components: Array(defaults.reversed()) + [extra], incidents: []
+        )
+        let reading = StatusReading(snapshot: snapshot, failedAt: nil)
+        let widget = WidgetStatus(reading: reading, at: now, watching: Set(GitHubService.defaultIDs + [extra.id]))
+        XCTAssertEqual(widget.services.map(\.id), [extra.id] + Array(GitHubService.defaultIDs.prefix(3)))
+
+        let defaultSelection = WidgetStatus(reading: reading, at: now, watching: Set(GitHubService.defaultIDs))
+        XCTAssertEqual(defaultSelection.services.map(\.id), GitHubService.defaultIDs)
+        XCTAssertTrue(WidgetStatus(reading: reading, at: now, watching: []).services.isEmpty)
+    }
+
+    func testWideWidgetShowsLastKnownRowsWhenTheStatusIsStale() throws {
+        let healthy = try snapshot(indicator: "none", service: "operational")
+        let reading = StatusReading(snapshot: healthy, failedAt: now)
+        let widget = WidgetStatus(reading: reading, at: now, watching: [actionsID])
+        XCTAssertTrue(widget.showsLastKnownStatus)
+        XCTAssertEqual(widget.services.first?.health, .operational)
+        XCTAssertEqual(widget.detail, "Couldn’t reach GitHub Status")
+        XCTAssertFalse(WidgetStatus(reading: .initial, at: now, watching: [actionsID]).showsLastKnownStatus)
     }
 
     private func snapshot(indicator: String, service: String, incidents: String = "[]") throws -> StatusSnapshot {

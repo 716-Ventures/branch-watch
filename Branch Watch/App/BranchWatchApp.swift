@@ -18,6 +18,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsWindow: NSWindow?
     private var appearanceObserver: NSKeyValueObservation?
     private var stateTask: Task<Void, Never>?
+    private var renderedIcon: IconStyle?
+
+    private struct IconStyle: Equatable {
+        let state: WatchState
+        let scale: CGFloat
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -31,7 +37,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popover.appearance = NSAppearance(named: .darkAqua)
         popover.contentSize = NSSize(width: 368, height: 438)
         popover.contentViewController = NSHostingController(rootView: StatusPanel(
-            monitor: monitor, showSettings: { [weak self] in self?.openSettings() }
+            monitor: monitor,
+            showSettings: { [weak self] in self?.openSettings() },
+            closePanel: { [weak self] in self?.popover.performClose(nil) }
         ))
         updateStatusIcon()
         stateTask = Task { [weak self, monitor] in
@@ -44,26 +52,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func updateStatusIcon() {
         guard let button = statusItem.button else { return }
-        let isDark = button.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
         let state = monitor.state
-        let content = ZStack(alignment: .topLeading) {
-            BranchMark(ink: isDark ? .white : Color(hex: 0x292136))
-                .frame(width: 18, height: 22)
-                .offset(x: 1)
-            Circle()
-                .fill(BranchPalette(state).accent)
-                .overlay(Circle().strokeBorder(Color.black.opacity(isDark ? 0.2 : 0.45), lineWidth: 0.7))
-                .frame(width: 6, height: 6)
-                .offset(x: 17, y: 14)
-        }
-        .frame(width: 25, height: 22)
-        let renderer = ImageRenderer(content: content)
-        renderer.scale = NSScreen.main?.backingScaleFactor ?? 2
-        guard let bitmap = renderer.cgImage else { return }
-        button.image = NSImage(cgImage: bitmap, size: NSSize(width: 25, height: 22))
         let label = "Branch Watch: \(monitor.reading.headline(for: state))"
         button.setAccessibilityLabel(label)
         button.toolTip = label
+
+        let scale = button.window?.backingScaleFactor ?? NSScreen.main?.backingScaleFactor ?? 2
+        let style = IconStyle(state: state, scale: scale)
+        guard renderedIcon != style else { return }
+
+        let icon = BranchMascot(state: state)
+            .frame(width: 25, height: 22)
+        let renderer = ImageRenderer(content: icon)
+        renderer.scale = scale
+        guard let bitmap = renderer.cgImage else { return }
+        button.image = NSImage(cgImage: bitmap, size: NSSize(width: 25, height: 22))
+        renderedIcon = style
     }
 
     @objc private func togglePanel() {

@@ -3,6 +3,10 @@ import SwiftUI
 struct StatusPanel: View {
     @ObservedObject var monitor: Monitor
     let showSettings: () -> Void
+    let closePanel: () -> Void
+    @State private var showsOptions = false
+    @FocusState private var settingsIsFocused: Bool
+    private let optionsWidth: CGFloat = 156
 
     private var state: WatchState { monitor.state }
     private var palette: BranchPalette { BranchPalette(state) }
@@ -21,8 +25,28 @@ struct StatusPanel: View {
         .padding(.bottom, 14)
         .frame(width: 368, height: 438, alignment: .topLeading)
         .branchSurface(BranchPalette.panel, border: Color(hex: 0x453955), radius: 24)
+        .accessibilityHidden(showsOptions)
+        .overlayPreferenceValue(OptionsAnchor.self) { anchor in
+            if showsOptions, let anchor {
+                GeometryReader { geometry in
+                    let gear = geometry[anchor]
+                    ZStack(alignment: .topLeading) {
+                        Rectangle()
+                            .fill(.clear)
+                            .contentShape(Rectangle())
+                            .onTapGesture { showsOptions = false }
+                            .accessibilityHidden(true)
+                        optionsMenu.offset(x: gear.maxX - optionsWidth, y: gear.maxY + 4)
+                    }
+                }
+            }
+        }
         .foregroundStyle(BranchPalette.ink)
         .environment(\.colorScheme, .dark)
+        .onExitCommand {
+            if showsOptions { showsOptions = false } else { closePanel() }
+        }
+        .onDisappear { showsOptions = false }
     }
 
     private var header: some View {
@@ -42,27 +66,55 @@ struct StatusPanel: View {
                 )
                 .keyboardShortcut("r")
                 .disabled(monitor.isRefreshing)
-                Menu {
-                    Button("Settings…", action: showSettings)
-                        .keyboardShortcut(",")
-                    Divider()
-                    Button("Quit Branch Watch") { NSApp.terminate(nil) }
-                        .keyboardShortcut("q")
-                } label: {
-                    Image(systemName: "gearshape")
-                        .font(.system(size: 12, weight: .semibold))
-                        .frame(width: 26, height: 28)
-                        .background(BranchPalette.control, in: RoundedRectangle(cornerRadius: 8))
+                control("gearshape", title: "Branch Watch options") {
+                    showsOptions.toggle()
                 }
-                .menuStyle(.borderlessButton)
-                .menuIndicator(.hidden)
-                .fixedSize()
-                .accessibilityLabel("Branch Watch options")
-                .help("Settings and Quit")
+                .anchorPreference(key: OptionsAnchor.self, value: .bounds) { $0 }
             }
         }
         .frame(height: 29)
         .padding(.horizontal, 2)
+    }
+
+    // Keep the options in the status popover so app activation cannot cancel native menu tracking.
+    private var optionsMenu: some View {
+        VStack(spacing: 3) {
+            option("Settings…") {
+                showsOptions = false
+                showSettings()
+            }
+            .keyboardShortcut(",")
+            .focused($settingsIsFocused)
+            Divider()
+            option("Quit Branch Watch") { NSApp.terminate(nil) }
+                .keyboardShortcut("q")
+        }
+        .padding(5)
+        .frame(width: optionsWidth)
+        .branchSurface(BranchPalette.tile, border: BranchPalette.border, radius: 9)
+        .shadow(color: .black.opacity(0.3), radius: 8, y: 3)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Branch Watch options")
+        .onAppear { settingsIsFocused = true }
+    }
+
+    private struct OptionsAnchor: PreferenceKey {
+        static var defaultValue: Anchor<CGRect>? { nil }
+
+        static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) {
+            value = value ?? nextValue()
+        }
+    }
+
+    private func option(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 12))
+                .frame(maxWidth: .infinity, minHeight: 26, alignment: .leading)
+                .padding(.horizontal, 6)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func control(_ symbol: String, title: String, action: @escaping () -> Void) -> some View {
@@ -147,15 +199,12 @@ struct StatusPanel: View {
             }
             .buttonStyle(.plain)
         } else {
-            Link(destination: StatusClient.homepage) {
-                summaryRow(
-                    icon: state == .outage ? "exclamationmark" : "waveform.path",
-                    title: reading.snapshot?.status.description ?? "GitHub service disruption",
-                    detail: "View GitHub Status",
-                    external: true
-                )
-            }
-            .buttonStyle(.plain)
+            summaryRow(
+                icon: state == .outage ? "exclamationmark" : "waveform.path",
+                title: reading.snapshot?.status.description ?? "GitHub service disruption",
+                detail: "No incident details posted",
+                external: false
+            )
         }
     }
 
@@ -193,16 +242,10 @@ struct StatusPanel: View {
 
     private var serviceSection: some View {
         VStack(alignment: .leading, spacing: 7) {
-            HStack {
-                Text("Watched services").font(.system(size: 12.5, weight: .semibold))
-                Spacer()
-                Link("View all ↗", destination: StatusClient.homepage)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(BranchPalette.link)
-                    .accessibilityLabel("View all services on GitHub Status")
-            }
-            .frame(height: 20)
-            .padding(.horizontal, 2)
+            Text("Watched services")
+                .font(.system(size: 12.5, weight: .semibold))
+                .frame(height: 20)
+                .padding(.horizontal, 2)
             let services = monitor.watchedServices
             if services.isEmpty {
                 Button("Choose services in Settings…", action: showSettings)

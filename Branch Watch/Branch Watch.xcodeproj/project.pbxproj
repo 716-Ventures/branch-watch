@@ -8,17 +8,28 @@
 
 /* Begin PBXBuildFile section */
 		00CACE53AA93B7E1058F2A89 /* BranchStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B949DD56386042A3870D0DC0 /* BranchStyle.swift */; };
+		21F96362647B81B24604A39D /* StatusClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56325FE8DC4720E100ADC85F /* StatusClient.swift */; };
+		2DD01C9756FCC298BB609FAE /* WideWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E102D5978D333D132DEA0A46 /* WideWidgetView.swift */; };
 		40FC573DAD1AB45B8AAC1F41 /* BranchWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A246265B662F80D382388A /* BranchWatchApp.swift */; };
+		42A26C538ADC58269CCE0CF1 /* WidgetStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4743F0A3BAF1A0A9E9060CFB /* WidgetStatus.swift */; };
 		47D286B933FF5FE45A7745CC /* Branch Watch Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0B3C998B6A07C7FA4EEBA78F /* Branch Watch Widget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		673D3AD40184EAA13C828374 /* Monitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 639D4C561D7F5858C80F018A /* Monitor.swift */; };
 		6E59C2452FF68540DE1A883E /* StatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9EF23188AC0B46C85FEE5C8 /* StatusTests.swift */; };
 		7006F201DD85F2AE0A7A790B /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E3427195490CB598A30469 /* Status.swift */; };
+		824BF12E77C5EF07C2A21C77 /* BranchWatch.icns in Resources */ = {isa = PBXBuildFile; fileRef = 097C2C0D5E2D5C9C91E2D73F /* BranchWatch.icns */; };
 		87316B206E47C14EE45560E0 /* StatusPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF7A65F59B97099A6090152 /* StatusPanel.swift */; };
+		9784F72EFD2DCBBD6E3DE61B /* StatusCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECF10CA52447A0F4ABC5C81D /* StatusCache.swift */; };
+		9AD208141AD78DBE73C1F5C7 /* StatusClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56325FE8DC4720E100ADC85F /* StatusClient.swift */; };
+		9CCB2E243F8E6ABDE98D5FE6 /* WidgetStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4743F0A3BAF1A0A9E9060CFB /* WidgetStatus.swift */; };
 		BEEFE087032ED51E02014DA2 /* BranchWatchWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 076FD11EE2A6058B2304EE20 /* BranchWatchWidget.swift */; };
+		C444280D6FDD687948E1214A /* WidgetStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4743F0A3BAF1A0A9E9060CFB /* WidgetStatus.swift */; };
 		CAEB8AD118227830D3ABE558 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E3427195490CB598A30469 /* Status.swift */; };
 		D3F36606CF8F3E05FC444CBB /* BranchStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B949DD56386042A3870D0DC0 /* BranchStyle.swift */; };
 		D54DC81C1F802E57FD998547 /* BranchStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B949DD56386042A3870D0DC0 /* BranchStyle.swift */; };
 		DCDDC7D188F9385B65CD035C /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22DC555DD935C8DBB069C6D5 /* PreferencesView.swift */; };
+		EB90F8FC12772015D34F2C1C /* StatusCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECF10CA52447A0F4ABC5C81D /* StatusCache.swift */; };
+		EC57D3621B6D41D829689021 /* StatusCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECF10CA52447A0F4ABC5C81D /* StatusCache.swift */; };
+		F3ED0CE6ED612AEC8C8F4979 /* StatusClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56325FE8DC4720E100ADC85F /* StatusClient.swift */; };
 		FF4E825153C2C1EAE31C4747 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E3427195490CB598A30469 /* Status.swift */; };
 /* End PBXBuildFile section */
 
@@ -48,19 +59,32 @@
 
 /* Begin PBXFileReference section */
 		076FD11EE2A6058B2304EE20 /* BranchWatchWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchWatchWidget.swift; sourceTree = "<group>"; };
+		097C2C0D5E2D5C9C91E2D73F /* BranchWatch.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = BranchWatch.icns; sourceTree = "<group>"; };
 		0B3C998B6A07C7FA4EEBA78F /* Branch Watch Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Branch Watch Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		22DC555DD935C8DBB069C6D5 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		29E3427195490CB598A30469 /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
+		4743F0A3BAF1A0A9E9060CFB /* WidgetStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStatus.swift; sourceTree = "<group>"; };
 		55A246265B662F80D382388A /* BranchWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchWatchApp.swift; sourceTree = "<group>"; };
+		56325FE8DC4720E100ADC85F /* StatusClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusClient.swift; sourceTree = "<group>"; };
 		639D4C561D7F5858C80F018A /* Monitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitor.swift; sourceTree = "<group>"; };
 		6EF7A65F59B97099A6090152 /* StatusPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPanel.swift; sourceTree = "<group>"; };
 		7434E08D4B95CE8A21A456DC /* Branch Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Branch Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9EF23188AC0B46C85FEE5C8 /* StatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusTests.swift; sourceTree = "<group>"; };
 		B949DD56386042A3870D0DC0 /* BranchStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchStyle.swift; sourceTree = "<group>"; };
 		BEB1796975D6944AB675EEE3 /* Branch Watch Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Branch Watch Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E102D5978D333D132DEA0A46 /* WideWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WideWidgetView.swift; sourceTree = "<group>"; };
+		ECF10CA52447A0F4ABC5C81D /* StatusCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusCache.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		295ABB16BE811A9D503180A7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				097C2C0D5E2D5C9C91E2D73F /* BranchWatch.icns */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		50E09970887E4DFA73B8E5DC = {
 			isa = PBXGroup;
 			children = (
@@ -86,6 +110,7 @@
 			isa = PBXGroup;
 			children = (
 				076FD11EE2A6058B2304EE20 /* BranchWatchWidget.swift */,
+				E102D5978D333D132DEA0A46 /* WideWidgetView.swift */,
 			);
 			path = Widget;
 			sourceTree = "<group>";
@@ -105,6 +130,7 @@
 				639D4C561D7F5858C80F018A /* Monitor.swift */,
 				22DC555DD935C8DBB069C6D5 /* PreferencesView.swift */,
 				6EF7A65F59B97099A6090152 /* StatusPanel.swift */,
+				295ABB16BE811A9D503180A7 /* Resources */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -114,6 +140,9 @@
 			children = (
 				B949DD56386042A3870D0DC0 /* BranchStyle.swift */,
 				29E3427195490CB598A30469 /* Status.swift */,
+				ECF10CA52447A0F4ABC5C81D /* StatusCache.swift */,
+				56325FE8DC4720E100ADC85F /* StatusClient.swift */,
+				4743F0A3BAF1A0A9E9060CFB /* WidgetStatus.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -143,6 +172,7 @@
 			buildConfigurationList = 9B109740D1640C1322BEAB59 /* Build configuration list for PBXNativeTarget "Branch Watch" */;
 			buildPhases = (
 				6C7858EF6658D78812400F4B /* Sources */,
+				9BFF24E5E7BFA9AE154A3F04 /* Resources */,
 				47014F6DEBE7820E12CA9827 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -215,6 +245,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		9BFF24E5E7BFA9AE154A3F04 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				824BF12E77C5EF07C2A21C77 /* BranchWatch.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		6C7858EF6658D78812400F4B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -225,7 +266,10 @@
 				673D3AD40184EAA13C828374 /* Monitor.swift in Sources */,
 				DCDDC7D188F9385B65CD035C /* PreferencesView.swift in Sources */,
 				CAEB8AD118227830D3ABE558 /* Status.swift in Sources */,
+				EC57D3621B6D41D829689021 /* StatusCache.swift in Sources */,
+				9AD208141AD78DBE73C1F5C7 /* StatusClient.swift in Sources */,
 				87316B206E47C14EE45560E0 /* StatusPanel.swift in Sources */,
+				9CCB2E243F8E6ABDE98D5FE6 /* WidgetStatus.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -235,7 +279,10 @@
 			files = (
 				00CACE53AA93B7E1058F2A89 /* BranchStyle.swift in Sources */,
 				7006F201DD85F2AE0A7A790B /* Status.swift in Sources */,
+				EB90F8FC12772015D34F2C1C /* StatusCache.swift in Sources */,
+				21F96362647B81B24604A39D /* StatusClient.swift in Sources */,
 				6E59C2452FF68540DE1A883E /* StatusTests.swift in Sources */,
+				C444280D6FDD687948E1214A /* WidgetStatus.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,6 +293,10 @@
 				D3F36606CF8F3E05FC444CBB /* BranchStyle.swift in Sources */,
 				BEEFE087032ED51E02014DA2 /* BranchWatchWidget.swift in Sources */,
 				FF4E825153C2C1EAE31C4747 /* Status.swift in Sources */,
+				9784F72EFD2DCBBD6E3DE61B /* StatusCache.swift in Sources */,
+				F3ED0CE6ED612AEC8C8F4979 /* StatusClient.swift in Sources */,
+				2DD01C9756FCC298BB609FAE /* WideWidgetView.swift in Sources */,
+				42A26C538ADC58269CCE0CF1 /* WidgetStatus.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -382,7 +433,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -443,7 +494,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;

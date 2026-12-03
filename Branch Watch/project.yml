@@ -7,7 +7,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: 1
+    CURRENT_PROJECT_VERSION: 2
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
     BRANCH_WATCH_ENTITLEMENTS: Config/Local.entitlements
@@ -20,6 +20,8 @@ targets:
       path: Config/App-Info.plist
       properties:
         CFBundleDisplayName: Branch Watch
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIconFile: BranchWatch.icns
         LSUIElement: true
         BranchWatchAppGroup: $(BRANCH_WATCH_APP_GROUP)
     settings:
@@ -39,6 +41,7 @@ targets:
       path: Config/Widget-Info.plist
       properties:
         CFBundleDisplayName: Branch Watch
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         BranchWatchAppGroup: $(BRANCH_WATCH_APP_GROUP)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
