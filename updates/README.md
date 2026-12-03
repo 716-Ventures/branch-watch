@@ -19,6 +19,14 @@ Branch Watch checks [appcast.xml](appcast.xml) on `main`. An eligible newer buil
 
    Keep entries informational by omitting the `<enclosure>` element. This also makes the feed download-free for the earlier Sparkle-enabled build 7.
 
-4. Run `xmllint --noout updates/appcast.xml` and publish the feed to `main` after the DMG is available. Test **Check for Updates…** from an older updater-enabled build on the appropriate channel. Verify that **Open GitHub Releases** opens the releases page in the default browser.
+4. Run `xmllint --noout updates/appcast.xml` and publish the feed to `main` after the DMG is available. Verify that the compressed response from GitHub matches the committed appcast before testing the updater. GitHub can cache compressed and uncompressed responses separately.
+
+   ```sh
+   curl --fail --silent --show-error --compressed \
+     https://raw.githubusercontent.com/716-Ventures/branch-watch/main/updates/appcast.xml \
+     | cmp updates/appcast.xml -
+   ```
+
+5. Test **Check for Updates…** from an older updater-enabled build on the appropriate channel. Sparkle compares the app’s `CFBundleVersion` with the feed’s `<sparkle:version>` even when the display version is unchanged. Verify that **Open GitHub Releases** opens the releases page in the default browser.
 
 Preview build 6 and earlier need a manual download to start receiving update prompts.
