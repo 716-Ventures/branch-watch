@@ -70,11 +70,17 @@ struct BranchMascot: View {
 
     let state: WatchState
     var part: Part = .complete
+    var usesMenuBarTile = false
 
     var body: some View {
         let palette = BranchPalette(state)
         Canvas { context, size in
-            let transform = CGAffineTransform(scaleX: size.width / 90, y: size.height / 79)
+            let artwork = usesMenuBarTile ? CGRect(x: 2.5, y: -3.5, width: 78, height: 78)
+                : CGRect(x: 0, y: 0, width: 90, height: 79)
+            let sx = size.width / artwork.width
+            let sy = size.height / artwork.height
+            let transform = CGAffineTransform(a: sx, b: 0, c: 0, d: sy,
+                                              tx: -artwork.minX * sx, ty: -artwork.minY * sy)
             func block(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ r: Double, _ color: Color) {
                 let path = Path(roundedRect: CGRect(x: x, y: y, width: w, height: h), cornerRadius: r)
                 context.fill(path.applying(transform), with: .color(color))
@@ -84,7 +90,7 @@ struct BranchMascot: View {
                 context.fill(path.applying(transform), with: .color(color))
             }
             func glyph(_ letter: String, x: Double, y: Double, pointSize: Double) {
-                let text = Text(letter).font(.system(size: pointSize * size.height / 79, weight: .heavy))
+                let text = Text(letter).font(.system(size: pointSize * sy, weight: .heavy))
                     .foregroundStyle(palette.accent)
                 context.draw(text, at: CGPoint(x: x, y: y).applying(transform), anchor: .topLeading)
             }
@@ -100,7 +106,11 @@ struct BranchMascot: View {
                 return
             }
 
-            dot(4, 0, 78, palette.orbit)
+            if usesMenuBarTile {
+                block(artwork.minX, artwork.minY, artwork.width, artwork.height, 12.5, palette.orbit)
+            } else {
+                dot(4, 0, 78, palette.orbit)
+            }
             block(40, 11, 3, 15, 1.5, palette.accent)
             block(42, 15, 14, 3, 1.5, palette.accent)
             block(53, 8, 3, 10, 1.5, palette.accent)
@@ -121,7 +131,7 @@ struct BranchMascot: View {
                 smile.addCurve(to: CGPoint(x: 46.83, y: 43.35),
                                control1: CGPoint(x: 44.39, y: 46.02), control2: CGPoint(x: 45.86, y: 45.10))
                 context.stroke(smile.applying(transform), with: .color(palette.accent),
-                               style: StrokeStyle(lineWidth: 1.15 * size.width / 90, lineCap: .round))
+                               style: StrokeStyle(lineWidth: 1.15 * sx, lineCap: .round))
                 dot(69, 18, 5, palette.accent)
                 dot(9, 55, 3, palette.accent)
             case .degraded:
@@ -132,14 +142,14 @@ struct BranchMascot: View {
                 mouth.addCurve(to: CGPoint(x: 49.5, y: 46),
                                control1: CGPoint(x: 45.2, y: 49.5), control2: CGPoint(x: 47.3, y: 49.5))
                 context.stroke(mouth.applying(transform), with: .color(palette.accent),
-                               style: StrokeStyle(lineWidth: 1.9 * size.width / 90, lineCap: .round))
+                               style: StrokeStyle(lineWidth: 1.9 * sx, lineCap: .round))
                 glyph("!", x: 70, y: 9, pointSize: 17)
             case .outage:
                 dot(40, 43, 6, palette.accent)
                 glyph("!", x: 70, y: 9, pointSize: 17)
             case .stale:
-                glyph("z", x: 71, y: 8, pointSize: 13)
-                glyph("z", x: 80, y: 0, pointSize: 10)
+                glyph("z", x: usesMenuBarTile ? 60 : 71, y: usesMenuBarTile ? 9.5 : 8, pointSize: 13)
+                glyph("z", x: usesMenuBarTile ? 69 : 80, y: usesMenuBarTile ? 3 : 0, pointSize: 10)
             }
         }
         .accessibilityHidden(true)

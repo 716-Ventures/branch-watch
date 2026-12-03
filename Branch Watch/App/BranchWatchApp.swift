@@ -65,12 +65,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let style = IconStyle(state: state, scale: scale)
         guard renderedIcon != style else { return }
 
-        let icon = BranchMascot(state: state)
-            .frame(width: 25, height: 22)
+        let iconSize: CGFloat = 22
+        let icon = BranchMascot(state: state, usesMenuBarTile: true)
+            .frame(width: iconSize, height: iconSize)
         let renderer = ImageRenderer(content: icon)
         renderer.scale = scale
         guard let bitmap = renderer.cgImage else { return }
-        button.image = NSImage(cgImage: bitmap, size: NSSize(width: 25, height: 22))
+        button.image = NSImage(cgImage: bitmap, size: NSSize(width: iconSize, height: iconSize))
         renderedIcon = style
     }
 
