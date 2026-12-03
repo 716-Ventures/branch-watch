@@ -13,8 +13,9 @@ struct BranchWatchApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let monitor = Monitor()
+    private let playback = MascotPlayback()
     private let statusItem = NSStatusBar.system.statusItem(withLength: 32)
-    private let popover = NSPopover()
+    private let menuPanel = MenuPanel()
     private var settingsWindow: NSWindow?
     private var appearanceObserver: NSKeyValueObservation?
     private var stateTask: Task<Void, Never>?
@@ -33,13 +34,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appearanceObserver = button.observe(\.effectiveAppearance, options: [.new]) { [weak self] _, _ in
             Task { @MainActor in self?.updateStatusIcon() }
         }
-        popover.behavior = .transient
-        popover.appearance = NSAppearance(named: .darkAqua)
-        popover.contentSize = NSSize(width: 368, height: 438)
-        popover.contentViewController = NSHostingController(rootView: StatusPanel(
+        menuPanel.onDismiss = { [weak self] in self?.playback.isVisible = false }
+        menuPanel.contentViewController = NSHostingController(rootView: StatusPanel(
             monitor: monitor,
+            playback: playback,
             showSettings: { [weak self] in self?.openSettings() },
-            closePanel: { [weak self] in self?.popover.performClose(nil) }
+            closePanel: { [weak self] in self?.menuPanel.dismiss() }
         ))
         updateStatusIcon()
         stateTask = Task { [weak self, monitor] in
@@ -71,17 +71,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func togglePanel() {
-        if popover.isShown {
-            popover.performClose(nil)
+        if menuPanel.isVisible {
+            menuPanel.dismiss()
             return
         }
         guard let button = statusItem.button else { return }
-        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-        popover.contentViewController?.view.window?.makeKey()
+        menuPanel.show(below: button)
+        playback.isVisible = menuPanel.isVisible
     }
 
     private func openSettings() {
-        popover.performClose(nil)
+        menuPanel.dismiss()
         let window: NSWindow
         if let settingsWindow {
             window = settingsWindow

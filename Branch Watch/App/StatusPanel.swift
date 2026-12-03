@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StatusPanel: View {
     @ObservedObject var monitor: Monitor
+    @ObservedObject var playback: MascotPlayback
     let showSettings: () -> Void
     let closePanel: () -> Void
     @State private var showsOptions = false
@@ -23,8 +24,9 @@ struct StatusPanel: View {
         .padding(.horizontal, 14)
         .padding(.top, 13)
         .padding(.bottom, 14)
-        .frame(width: 368, height: 438, alignment: .topLeading)
-        .branchSurface(BranchPalette.panel, border: Color(hex: 0x453955), radius: 24)
+        .frame(width: MenuPanel.contentSize.width, height: MenuPanel.contentSize.height, alignment: .topLeading)
+        .background(Color(hex: 0x181326))
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .accessibilityHidden(showsOptions)
         .overlayPreferenceValue(OptionsAnchor.self) { anchor in
             if showsOptions, let anchor {
@@ -46,7 +48,9 @@ struct StatusPanel: View {
         .onExitCommand {
             if showsOptions { showsOptions = false } else { closePanel() }
         }
-        .onDisappear { showsOptions = false }
+        .onChange(of: playback.isVisible) { _, visible in
+            if !visible { showsOptions = false }
+        }
     }
 
     private var header: some View {
@@ -76,7 +80,7 @@ struct StatusPanel: View {
         .padding(.horizontal, 2)
     }
 
-    // Keep the options in the status popover so app activation cannot cancel native menu tracking.
+    // Keep the options in the status panel so app activation cannot cancel native menu tracking.
     private var optionsMenu: some View {
         VStack(spacing: 3) {
             option("Settings…") {
@@ -151,8 +155,9 @@ struct StatusPanel: View {
                     .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            BranchMascot(state: state)
+            AnimatedBranchMascot(state: state, isPlaying: playback.isVisible)
                 .frame(width: 90, height: 79)
+                .accessibilityHidden(true)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 16)

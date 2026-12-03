@@ -93,9 +93,7 @@ struct BranchWidgetView: View {
             }
         }
         .containerBackground(for: .widget) {
-            palette.background.overlay {
-                RoundedRectangle(cornerRadius: 22).strokeBorder(palette.border, lineWidth: 1)
-            }
+            palette.background
         }
         .widgetURL(entry.status.destination)
         .accessibilityElement(children: .combine)
@@ -114,7 +112,7 @@ struct BranchWidgetView: View {
                 }
                 .offset(x: 13, y: 13)
 
-                BranchMascot(state: entry.status.state)
+                WidgetMascot(state: entry.status.state)
                     .frame(width: 90, height: 79)
                     .offset(x: 73, y: 28)
 
@@ -138,6 +136,18 @@ struct BranchWidgetView: View {
             .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
         }
 
+    }
+}
+
+struct WidgetMascot: View {
+    let state: WatchState
+
+    var body: some View {
+        BranchMascot(state: state)
+            .transaction {
+                $0.animation = nil
+                $0.disablesAnimations = true
+            }
     }
 }
 

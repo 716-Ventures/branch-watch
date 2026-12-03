@@ -35,7 +35,6 @@ struct BranchPalette {
     static let ink = Color(hex: 0xF7F2FF)
     static let muted = Color(hex: 0xC4B5D9)
     static let link = Color(hex: 0xD6BDF3)
-    static let panel = Color(hex: 0x181326)
     static let tile = Color(hex: 0x261E34)
     static let border = Color(hex: 0x40344F)
     static let control = Color(hex: 0x302641)
@@ -65,7 +64,12 @@ struct BranchMark: View {
 }
 
 struct BranchMascot: View {
+    enum Part {
+        case complete, faceWithoutEyes, eyes
+    }
+
     let state: WatchState
+    var part: Part = .complete
 
     var body: some View {
         let palette = BranchPalette(state)
@@ -85,6 +89,17 @@ struct BranchMascot: View {
                 context.draw(text, at: CGPoint(x: x, y: y).applying(transform), anchor: .topLeading)
             }
 
+            func drawEyes() {
+                let height = state == .stale ? 2.0 : 6.0
+                block(30, 38, 4, height, 2, palette.accent)
+                block(51, 38, 4, height, 2, palette.accent)
+            }
+
+            if part == .eyes {
+                drawEyes()
+                return
+            }
+
             dot(4, 0, 78, palette.orbit)
             block(40, 11, 3, 15, 1.5, palette.accent)
             block(42, 15, 14, 3, 1.5, palette.accent)
@@ -95,16 +110,31 @@ struct BranchMascot: View {
             block(50, 57, 7, 10, 3, palette.accent)
             block(16, 23, 53, 39, 15, palette.accent)
             block(22, 30, 41, 23, 9, Color(hex: 0x231F30))
-            let eyeHeight = state == .stale ? 2.0 : 6.0
-            block(30, 38, 4, eyeHeight, 2, palette.accent)
-            block(51, 38, 4, eyeHeight, 2, palette.accent)
+            if part == .complete { drawEyes() }
 
             switch state {
             case .operational:
-                block(39, 44, 8, 3, 1.5, palette.accent)
+                var smile = Path()
+                smile.move(to: CGPoint(x: 38.26, y: 43.35))
+                smile.addCurve(to: CGPoint(x: 42.55, y: 46.02),
+                               control1: CGPoint(x: 39.23, y: 45.10), control2: CGPoint(x: 40.70, y: 46.02))
+                smile.addCurve(to: CGPoint(x: 46.83, y: 43.35),
+                               control1: CGPoint(x: 44.39, y: 46.02), control2: CGPoint(x: 45.86, y: 45.10))
+                context.stroke(smile.applying(transform), with: .color(palette.accent),
+                               style: StrokeStyle(lineWidth: 1.15 * size.width / 90, lineCap: .round))
                 dot(69, 18, 5, palette.accent)
                 dot(9, 55, 3, palette.accent)
-            case .degraded, .outage:
+            case .degraded:
+                var mouth = Path()
+                mouth.move(to: CGPoint(x: 36.5, y: 46))
+                mouth.addCurve(to: CGPoint(x: 43, y: 46),
+                               control1: CGPoint(x: 38.7, y: 42.5), control2: CGPoint(x: 40.8, y: 42.5))
+                mouth.addCurve(to: CGPoint(x: 49.5, y: 46),
+                               control1: CGPoint(x: 45.2, y: 49.5), control2: CGPoint(x: 47.3, y: 49.5))
+                context.stroke(mouth.applying(transform), with: .color(palette.accent),
+                               style: StrokeStyle(lineWidth: 1.9 * size.width / 90, lineCap: .round))
+                glyph("!", x: 70, y: 9, pointSize: 17)
+            case .outage:
                 dot(40, 43, 6, palette.accent)
                 glyph("!", x: 70, y: 9, pointSize: 17)
             case .stale:

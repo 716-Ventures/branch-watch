@@ -8,8 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		00CACE53AA93B7E1058F2A89 /* BranchStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B949DD56386042A3870D0DC0 /* BranchStyle.swift */; };
+		13DD6905827BE368C674D537 /* MenuPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EA37C8A2A1023D706841C9E /* MenuPanel.swift */; };
 		21F96362647B81B24604A39D /* StatusClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56325FE8DC4720E100ADC85F /* StatusClient.swift */; };
 		2DD01C9756FCC298BB609FAE /* WideWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E102D5978D333D132DEA0A46 /* WideWidgetView.swift */; };
+		3238246967937F11C50791A8 /* AnimatedBranchMascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26ABD3329074BBD7A6FFD10A /* AnimatedBranchMascot.swift */; };
 		40FC573DAD1AB45B8AAC1F41 /* BranchWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A246265B662F80D382388A /* BranchWatchApp.swift */; };
 		42A26C538ADC58269CCE0CF1 /* WidgetStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4743F0A3BAF1A0A9E9060CFB /* WidgetStatus.swift */; };
 		47D286B933FF5FE45A7745CC /* Branch Watch Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0B3C998B6A07C7FA4EEBA78F /* Branch Watch Widget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -62,11 +64,13 @@
 		097C2C0D5E2D5C9C91E2D73F /* BranchWatch.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = BranchWatch.icns; sourceTree = "<group>"; };
 		0B3C998B6A07C7FA4EEBA78F /* Branch Watch Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Branch Watch Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		22DC555DD935C8DBB069C6D5 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
+		26ABD3329074BBD7A6FFD10A /* AnimatedBranchMascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedBranchMascot.swift; sourceTree = "<group>"; };
 		29E3427195490CB598A30469 /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
 		4743F0A3BAF1A0A9E9060CFB /* WidgetStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStatus.swift; sourceTree = "<group>"; };
 		55A246265B662F80D382388A /* BranchWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchWatchApp.swift; sourceTree = "<group>"; };
 		56325FE8DC4720E100ADC85F /* StatusClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusClient.swift; sourceTree = "<group>"; };
 		639D4C561D7F5858C80F018A /* Monitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitor.swift; sourceTree = "<group>"; };
+		6EA37C8A2A1023D706841C9E /* MenuPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuPanel.swift; sourceTree = "<group>"; };
 		6EF7A65F59B97099A6090152 /* StatusPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPanel.swift; sourceTree = "<group>"; };
 		7434E08D4B95CE8A21A456DC /* Branch Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Branch Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9EF23188AC0B46C85FEE5C8 /* StatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusTests.swift; sourceTree = "<group>"; };
@@ -126,7 +130,9 @@
 		F4BE9971AEF11B8373531CCB /* App */ = {
 			isa = PBXGroup;
 			children = (
+				26ABD3329074BBD7A6FFD10A /* AnimatedBranchMascot.swift */,
 				55A246265B662F80D382388A /* BranchWatchApp.swift */,
+				6EA37C8A2A1023D706841C9E /* MenuPanel.swift */,
 				639D4C561D7F5858C80F018A /* Monitor.swift */,
 				22DC555DD935C8DBB069C6D5 /* PreferencesView.swift */,
 				6EF7A65F59B97099A6090152 /* StatusPanel.swift */,
@@ -261,8 +267,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3238246967937F11C50791A8 /* AnimatedBranchMascot.swift in Sources */,
 				D54DC81C1F802E57FD998547 /* BranchStyle.swift in Sources */,
 				40FC573DAD1AB45B8AAC1F41 /* BranchWatchApp.swift in Sources */,
+				13DD6905827BE368C674D537 /* MenuPanel.swift in Sources */,
 				673D3AD40184EAA13C828374 /* Monitor.swift in Sources */,
 				DCDDC7D188F9385B65CD035C /* PreferencesView.swift in Sources */,
 				CAEB8AD118227830D3ABE558 /* Status.swift in Sources */,
@@ -433,7 +441,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 6;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -494,7 +502,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 6;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;

@@ -25,7 +25,7 @@ struct WideWidgetView: View {
             }
             .offset(x: 13, y: 12)
 
-            BranchMascot(state: status.state)
+            WidgetMascot(state: status.state)
                 .frame(width: 64, height: 56)
                 .offset(x: 135, y: 10)
 
