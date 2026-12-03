@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/branch-watch-mascot.png" width="460" alt="Branch Watch’s green mascot with its branch antenna">
+  <img src="docs/branch-watch-mascot.png" width="276" alt="Branch Watch’s green mascot with its branch antenna">
 </p>
 
 # Branch Watch
