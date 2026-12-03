@@ -6,9 +6,7 @@
 
 Branch Watch is the spiritual successor to [**GitStatus**](https://github.com/chrisjdavis/GitStatus), the very first Mac app I built. I wanted a quick way to tell whether GitHub was down. Branch Watch brings that idea back to the menu bar and adds desktop widgets for checking individual GitHub services at a glance.
 
-| Operational | Degraded | Major outage | Stale |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/status/operational.png" width="96" alt="Green, smiling mascot"> | <img src="docs/status/degraded.png" width="96" alt="Amber, concerned mascot with an exclamation mark"> | <img src="docs/status/outage.png" width="96" alt="Pink, concerned mascot with an exclamation mark"> | <img src="docs/status/stale.png" width="96" alt="Lavender, sleeping mascot"> |
+<img src="docs/status/overview.png" width="100%" alt="Branch Watch mascot states, left to right: operational (green), degraded (amber), major outage (pink), and stale (lavender).">
 
 ## What it does
 
@@ -37,3 +35,7 @@ XcodeGen can regenerate the checked-in project from [project.yml](Branch%20Watch
 For app and widget builds signed by the same Apple team, set `BRANCH_WATCH_APP_GROUP` on both targets to your macOS App Group, for example `TEAMID.com.chrisjdavis.branchwatch`. Set `BRANCH_WATCH_ENTITLEMENTS` to `Config/Shared.entitlements` and use that team’s signing identity for both targets. The widget can then read recent results and your watched-service settings from the shared container. It checks GitHub directly when it needs a newer result.
 
 Public downloads outside the Mac App Store require Developer ID signing and notarization.
+
+## License
+
+[Apache License 2.0](LICENSE)
