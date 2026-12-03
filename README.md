@@ -4,7 +4,7 @@
 
 # Branch Watch
 
-Branch Watch is the spiritual successor to **GitStatus**, the very first Mac app I built. I wanted a quick way to tell whether GitHub was down. Branch Watch brings that idea back to the menu bar and adds desktop widgets for checking individual GitHub services at a glance.
+Branch Watch is the spiritual successor to [**GitStatus**](https://github.com/chrisjdavis/GitStatus), the very first Mac app I built. I wanted a quick way to tell whether GitHub was down. Branch Watch brings that idea back to the menu bar and adds desktop widgets for checking individual GitHub services at a glance.
 
 ## What it does
 
